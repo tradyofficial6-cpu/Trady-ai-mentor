@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10120f" />
+    <meta
+      name="description"
+      content="A calm, AI-powered study space and risk-free trading education desk."
+    />
+    <title>Trady — Learn with confidence</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      tailwind = { config: { darkMode: "class" } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Trady home">
+          <span class="brand-mark" aria-hidden="true">t.</span>
+          <span>trady<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="workspace-nav">
+          <button class="nav-item active" type="button" data-workspace="study" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Study Zone</span>
+            <span class="nav-dot study-dot"></span>
+          </button>
+          <button class="nav-item" type="button" data-workspace="trade">
+            <span class="nav-icon" aria-hidden="true">⌁</span>
+            <span>Trade Desk</span>
+            <span class="nav-dot trade-dot"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✦</span>
+          <p>Small steps add up to big things.</p>
+          <span class="note-caption">YOUR DAILY REMINDER</span>
+        </div>
+        <button class="profile-button" type="button" aria-label="Account settings">
+          <span class="avatar">J</span>
+          <span class="profile-copy"><strong>Jamie Parker</strong><small>Free plan</small></span>
+          <span class="profile-more" aria-hidden="true">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="workspace-name">Study Zone</strong></div>
+          <div class="topbar-actions">
+            <span class="streak-badge"><span aria-hidden="true">✦</span> 4 day streak</span>
+            <button class="icon-button theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle color theme">
+              <span class="theme-icon" aria-hidden="true">☼</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="workspace-view active" id="study-view" aria-labelledby="study-title">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL LEARNING SPACE</div>
+              <h1 id="study-title">A little progress,<br /><span>a lot of potential.</span></h1>
+              <p class="welcome-copy">Hey Jamie, what are we learning today?</p>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+              <span class="art-star">✳</span><span class="art-dot"></span>
+            </div>
+          </div>
+
+          <div class="study-layout">
+            <section class="chat-card" aria-label="Study mentor chat">
+              <div class="card-heading">
+                <div class="mentor-identity">
+                  <span class="mentor-avatar study-avatar" aria-hidden="true">✳</span>
+                  <span><strong>Study mentor</strong><small><span class="online-dot"></span> Ready when you are</small></span>
+                </div>
+                <button class="more-button" type="button" aria-label="More chat options">···</button>
+              </div>
+              <div class="chat-context"><span class="context-icon" aria-hidden="true">✦</span> A judgment-free space to figure it out together.</div>
+              <div class="messages" id="study-messages" aria-live="polite">
+                <div class="message mentor-message">
+                  <span class="message-avatar study-avatar" aria-hidden="true">✳</span>
+                  <div class="message-content"><span class="message-author">Your mentor <time>just now</time></span>
+                    <p>Hi Jamie! 👋 What’s on your mind? We can work through a tricky problem, unpack a new idea, or make a plan for your next exam.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="quick-actions" aria-label="Try a study prompt">
+                <span class="quick-label">QUICK START</span>
+                <button class="prompt-chip" type="button" data-prompt="Help me understand a tricky homework problem">✎ <span>Homework help</span></button>
+                <button class="prompt-chip" type="button" data-prompt="Break down a concept step by step">⌘ <span>Break down a concept</span></button>
+                <button class="prompt-chip" type="button" data-prompt="Help me make a focused exam prep plan">▣ <span>Exam prep</span></button>
+              </div>
+              <form class="composer" data-chat="study">
+                <label class="sr-only" for="study-input">Message your study mentor</label>
+                <textarea id="study-input" rows="1" placeholder="Ask anything — every question is a good one…" required></textarea>
+                <div class="composer-footer"><span>↵ <span>Enter to send</span></span><button class="send-button" type="submit" aria-label="Send message">↑</button></div>
+              </form>
+              <p class="chat-disclaimer">Your mentor can make mistakes. Double-check important information.</p>
+            </section>
+
+            <aside class="study-side">
+              <section class="side-card progress-card">
+                <div class="side-card-heading"><div><span class="card-kicker">THIS WEEK</span><h2>Your progress</h2></div><span class="mini-icon" aria-hidden="true">↗</span></div>
+                <div class="progress-score"><strong>3.5</strong><span>hours learned</span><span class="progress-change">↑ 12%</span></div>
+                <div class="week-bars" aria-label="Study time this week: Monday 35 minutes, Tuesday 55 minutes, Wednesday 25 minutes, Thursday 50 minutes, Friday 40 minutes, Saturday 15 minutes, Sunday 10 minutes">
+                  <div><i style="--bar:48%"></i><span>M</span></div><div><i style="--bar:76%"></i><span>T</span></div><div><i style="--bar:38%"></i><span>W</span></div><div class="today"><i style="--bar:66%"></i><span>T</span></div><div><i style="--bar:57%"></i><span>F</span></div><div><i style="--bar:28%"></i><span>S</span></div><div><i style="--bar:19%"></i><span>S</span></div>
+                </div>
+                <div class="progress-foot"><span>Goal: 5 hours</span><span>70% complete</span></div>
+                <div class="progress-track"><span style="width: 70%"></span></div>
+              </section>
+              <section class="side-card focus-card">
+                <div class="side-card-heading"><div><span class="card-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Keep your momentum</h2></div></div>
+                <button class="focus-item" type="button" data-prompt="Let's continue with algebra and practice solving linear equations">
+                  <span class="focus-icon algebra-icon">x²</span><span class="focus-copy"><strong>Algebra basics</strong><small>Linear equations · 8 min ago</small></span><span class="focus-arrow">↗</span>
+                </button>
+                <button class="focus-item" type="button" data-prompt="Help me review the water cycle and its stages">
+                  <span class="focus-icon science-icon">◌</span><span class="focus-copy"><strong>The water cycle</strong><small>Earth science · Yesterday</small></span><span class="focus-arrow">↗</span>
+                </button>
+              </section>
+              <div class="encouragement"><span aria-hidden="true">✦</span><p>Curiosity looks good on you.</p><small>Keep asking questions.</small></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="workspace-view trade-view" id="trade-view" aria-labelledby="trade-title" hidden>
+          <div class="trade-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> LEARN THE MARKETS, RISK-FREE</div><h1 id="trade-title">Trade Desk<span class="title-period">.</span></h1><p class="welcome-copy">Build market confidence one concept at a time.</p></div>
+            <span class="learning-pill"><span>●</span> LEARNING MODE · NO REAL TRADES</span>
+          </div>
+          <div class="trade-layout">
+            <div class="trade-main">
+              <section class="chart-card">
+                <div class="chart-top">
+                  <div><div class="chart-symbol"><span class="coin-icon">₿</span><strong>Bitcoin</strong><span class="symbol-code">BTC / USD</span><span class="demo-pill">DEMO DATA</span></div>
+                    <div class="chart-price"><strong>$67,482.30</strong><span class="price-change">+2.41%</span><small>Illustrative price · not live</small></div>
+                  </div>
+                  <button class="chart-menu" type="button" aria-label="Chart information">ⓘ</button>
+                </div>
+                <div class="chart-legend"><span><i></i> Price movement</span><span>Educational example</span></div>
+                <div class="chart-wrap" role="img" aria-label="Illustrative Bitcoin price movement chart">
+                  <div class="chart-grid"><span>$68,000</span><span>$67,500</span><span>$67,000</span><span>$66,500</span><span>$66,000</span></div>
+                  <svg class="price-chart" viewBox="0 0 760 220" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#b9ef79" stop-opacity=".2"/><stop offset="100%" stop-color="#b9ef79" stop-opacity="0"/></linearGradient></defs>
+                    <path class="chart-area" d="M0 170 C35 160 42 184 76 163 S118 136 143 149 S185 121 213 135 S248 157 276 126 S316 113 340 126 S377 100 405 112 S445 139 471 95 S512 110 537 86 S579 107 605 78 S648 91 673 58 S718 75 760 32 L760 220 L0 220 Z"/>
+                    <path class="chart-line" d="M0 170 C35 160 42 184 76 163 S118 136 143 149 S185 121 213 135 S248 157 276 126 S316 113 340 126 S377 100 405 112 S445 139 471 95 S512 110 537 86 S579 107 605 78 S648 91 673 58 S718 75 760 32"/>
+                    <circle class="chart-point" cx="760" cy="32" r="4"/>
+                  </svg>
+                  <div class="chart-x-axis"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span><span>Now</span></div>
+                </div>
+                <div class="chart-footer"><span>ⓘ This is a simulated chart for learning purposes.</span><div class="timeframes" aria-label="Chart time range"><button type="button" class="selected" aria-pressed="true" data-range="1D">1D</button><button type="button" aria-pressed="false" data-range="1W">1W</button><button type="button" aria-pressed="false" data-range="1M">1M</button><button type="button" aria-pressed="false" data-range="1Y">1Y</button></div></div>
+              </section>
+
+              <section class="patterns-section">
+                <div class="section-title-row"><div><span class="card-kicker">READ THE CHART</span><h2>Pattern cheat sheet</h2></div><span class="section-caption">A few shapes worth knowing</span></div>
+                <div class="pattern-grid">
+                  <article class="pattern-card"><div class="pattern-visual bullish" aria-hidden="true"><span>⌁</span><i></i></div><div><span class="pattern-tag bullish-tag">POTENTIAL REVERSAL</span><h3>Double bottom</h3><p>Price tests a low twice, hinting that selling pressure may be easing.</p><button type="button" class="learn-link" data-prompt="Explain the double bottom chart pattern in beginner-friendly steps">Explore pattern <span>↗</span></button></div></article>
+                  <article class="pattern-card"><div class="pattern-visual neutral" aria-hidden="true"><span>△</span><i></i></div><div><span class="pattern-tag neutral-tag">CONSOLIDATION</span><h3>Ascending triangle</h3><p>Higher lows meet resistance at a similar level; outcomes can go either way.</p><button type="button" class="learn-link" data-prompt="Explain an ascending triangle pattern and what beginners should watch for">Explore pattern <span>↗</span></button></div></article>
+                  <article class="pattern-card"><div class="pattern-visual caution" aria-hidden="true"><span>⌒</span><i></i></div><div><span class="pattern-tag caution-tag">POTENTIAL REVERSAL</span><h3>Head &amp; shoulders</h3><p>Three peaks with a higher center peak can signal a possible trend change.</p><button type="button" class="learn-link" data-prompt="Explain the head and shoulders chart pattern with a simple example">Explore pattern <span>↗</span></button></div></article>
+                </div>
+                <p class="pattern-disclaimer">Patterns are educational examples, not reliable predictions or trading signals.</p>
+              </section>
+            </div>
+            <aside class="mentor-panel">
+              <div class="mentor-panel-head"><div class="mentor-identity"><span class="mentor-avatar trade-avatar" aria-hidden="true">↗</span><span><strong>Market mentor</strong><small><span class="online-dot"></span> Here to help you learn</small></span></div><button class="more-button" type="button" aria-label="More mentor options">···</button></div>
+              <div class="trade-safe-note"><span aria-hidden="true">◎</span> Practice ideas, never place trades</div>
+              <div class="mentor-conversation" id="trade-messages" aria-live="polite">
+                <div class="message mentor-message">
+                  <span class="message-avatar trade-avatar" aria-hidden="true">↗</span>
+                  <div class="message-content"><span class="message-author">Your mentor <time>just now</time></span><p>Welcome to your practice desk! Ask me about chart patterns, market basics, or how to think about risk. We’ll keep it educational and pressure-free.</p></div>
+                </div>
+              </div>
+              <div class="trade-prompts"><span class="quick-label">SUGGESTED TOPICS</span><button type="button" data-prompt="What does risk management mean for a beginner?">How does risk management work?</button><button type="button" data-prompt="Teach me how to read a candlestick chart">How do I read a candle?</button><button type="button" data-prompt="What is diversification and why does it matter?">What is diversification?</button></div>
+              <form class="composer trade-composer" data-chat="trade"><label class="sr-only" for="trade-input">Message your market mentor</label><textarea id="trade-input" rows="1" placeholder="Ask a market question…" required></textarea><div class="composer-footer"><span>↵ <span>Enter to send</span></span><button class="send-button" type="submit" aria-label="Send message">↑</button></div></form>
+              <p class="chat-disclaimer">For education only — not financial advice.</p>
+            </aside>
+          </div>
+        </section>
+        <footer class="app-footer"><span>Made for curious minds.</span><span>Learn at your own pace <span class="footer-star">✳</span></span></footer>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
